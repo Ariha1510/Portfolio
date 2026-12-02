@@ -1,17 +1,16 @@
-import { Mail } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
 import { PROFILE } from '@/lib/portfolio-data'
 import { GithubIcon, LinkedinIcon } from '@/components/brand-icons'
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-border bg-background/60 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-6 py-10 sm:flex-row">
-        <p className="text-sm text-muted-foreground">
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <p>
           © {new Date().getFullYear()}{' '}
-          <span className="font-semibold text-foreground">{PROFILE.name}</span>.
-          Built with care.
+          <span>{PROFILE.name}</span>. Designed and built with care.
         </p>
-        <div className="flex gap-4">
+        <div className="footer-links">
           {[
             { href: PROFILE.github, icon: GithubIcon, label: 'GitHub' },
             { href: PROFILE.linkedin, icon: LinkedinIcon, label: 'LinkedIn' },
@@ -21,11 +20,11 @@ export function SiteFooter() {
               key={label}
               href={href}
               target={href.startsWith('http') ? '_blank' : undefined}
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="text-muted-foreground transition-colors hover:text-primary"
+              rel={href.startsWith('http') ? 'noreferrer' : undefined}
             >
-              <Icon className="h-5 w-5" />
+              <Icon aria-hidden="true" />
+              <span>{label}</span>
+              <ArrowUpRight aria-hidden="true" className="footer-link-arrow" />
             </a>
           ))}
         </div>

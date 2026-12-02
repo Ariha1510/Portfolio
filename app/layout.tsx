@@ -1,7 +1,5 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Outfit } from 'next/font/google'
-import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
 const inter = Inter({
@@ -17,21 +15,25 @@ const outfit = Outfit({
 })
 
 export const metadata: Metadata = {
-  title: "Ariha Shree | Software Engineer & Full-Stack Developer",
+  metadataBase: new URL('https://arihashree-portfolio.netlify.app'),
+  title: 'Ariha Shree | Computer Science Undergraduate',
   description:
-    'Portfolio of Ariha Shree — Computer Science undergraduate at VIT building AI-powered applications, scalable full-stack systems, and intuitive digital experiences.',
-  generator: 'v0.app',
+    'Ariha Shree is a Computer Science and Engineering undergraduate at VIT Bhopal building practical software across full-stack development, finance, healthcare, and AI-powered applications.',
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    icon: '/icon.svg',
+  },
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: 'Ariha Shree | Computer Science Undergraduate',
+    description:
+      'Projects, technical skills, and experience of Ariha Shree, a Computer Science and Engineering undergraduate at VIT Bhopal.',
+    type: 'website',
   },
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f5f3fb' },
-    { media: '(prefers-color-scheme: dark)', color: '#12101f' },
-  ],
+  colorScheme: 'dark',
+  themeColor: '#07110f',
 }
 
 export default function RootLayout({
@@ -42,20 +44,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${outfit.variable} bg-background`}
+      className={`${inter.variable} ${outfit.variable} dark`}
     >
-      <body className="font-sans antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
+      <body>{children}</body>
     </html>
   )
 }
