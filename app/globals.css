@@ -115,7 +115,6 @@ button {
 
 .section-block {
   padding-block: 92px;
-  scroll-margin-top: 76px;
 }
 
 .section-heading {
@@ -137,7 +136,7 @@ button {
 .section-heading h2 {
   margin: 12px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(32px, 4vw, 46px);
+  font-size: clamp(34px, 4.2vw, 49px);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.12;
@@ -148,7 +147,7 @@ button {
   max-width: 600px;
   margin: 15px 0 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -231,7 +230,7 @@ main,
   position: relative;
   padding-block: 9px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 550;
   transition: color 160ms ease;
 }
@@ -254,6 +253,7 @@ main,
   color: var(--foreground);
 }
 
+.nav-link:hover::after,
 .nav-link-active::after {
   transform: scaleX(1);
 }
@@ -267,7 +267,7 @@ main,
   border: 1px solid rgba(114, 224, 173, 0.35);
   border-radius: 999px;
   color: var(--emerald-bright);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   transition:
     border-color 160ms ease,
@@ -278,6 +278,23 @@ main,
 .nav-contact:hover {
   border-color: var(--emerald);
   background: rgba(114, 224, 173, 0.1);
+}
+
+svg[class*='arrow'] {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition:
+    background-size 180ms ease,
+    translate 180ms ease;
+}
+
+a:hover svg[class*='arrow'],
+a:focus-visible svg[class*='arrow'],
+svg[class*='arrow']:hover {
+  background-size: 100% 1px;
+  translate: 2px 0;
 }
 
 .mobile-controls {
@@ -306,7 +323,7 @@ main,
 
 .hero {
   display: grid;
-  min-height: min(790px, 100svh);
+  min-height: 100svh;
   grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
   align-items: center;
   gap: clamp(42px, 7vw, 92px);
@@ -700,7 +717,7 @@ main,
 .education-degree {
   margin: 7px 0 0;
   color: var(--cyan);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -710,7 +727,7 @@ main,
   gap: 10px 20px;
   margin-top: 19px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .education-facts strong {
@@ -723,7 +740,7 @@ main,
 .contact-intro > p {
   margin: 17px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.8;
 }
 
@@ -743,7 +760,7 @@ main,
   align-items: center;
   gap: 7px;
   color: var(--emerald);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -799,7 +816,7 @@ main,
 .skill-heading h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 550;
   line-height: 1.4;
 }
@@ -821,7 +838,7 @@ main,
   border-radius: 6px;
   background: rgba(5, 14, 11, 0.33);
   color: #aebdb5;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.35;
 }
 
@@ -963,7 +980,7 @@ main,
 .project-title-row h3 {
   margin: 5px 0 0;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 550;
   letter-spacing: -0.04em;
   line-height: 1.25;
@@ -1001,14 +1018,14 @@ main,
 .project-detail h4 {
   margin: 0 0 6px;
   color: #d9e4de;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 650;
 }
 
 .project-description p {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -1029,7 +1046,7 @@ main,
   position: relative;
   padding-left: 13px;
   color: #a9b8b0;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -1054,7 +1071,7 @@ main,
   border: 1px solid rgba(195, 224, 210, 0.09);
   border-radius: 6px;
   color: #a3b2aa;
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.4;
 }
 
@@ -1066,7 +1083,7 @@ main,
 .technology-list li {
   padding: 4px 7px;
   color: #9fb0a7;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .project-repo-link {
@@ -1076,7 +1093,7 @@ main,
   margin-top: auto;
   padding-top: 20px;
   color: var(--project-accent);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -1190,25 +1207,25 @@ main,
 }
 
 .activity-card .card-kicker {
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.12em;
 }
 
 .activity-card h3 {
   margin-top: 17px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .activity-card > p {
   margin-top: 8px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .activity-period {
   display: inline-block;
   margin-top: 11px;
   color: var(--cyan);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .contact-section {
@@ -1414,7 +1431,7 @@ main,
   }
 
   .hero {
-    min-height: auto;
+    min-height: 100svh;
     grid-template-columns: minmax(0, 1fr) minmax(300px, 0.78fr);
     gap: 32px;
     padding-top: 148px;
@@ -1493,7 +1510,7 @@ main,
     padding: 10px 12px;
     border-radius: 7px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .mobile-nav-link:hover,
@@ -1666,11 +1683,11 @@ main,
   }
 
   .section-heading h2 {
-    font-size: 32px;
+    font-size: 34px;
   }
 
   .section-description {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .content-card {
