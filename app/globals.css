@@ -108,6 +108,74 @@ button {
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
 
+.background-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1px 1px at 8% 17%, rgba(222, 243, 255, 0.8) 99%, transparent),
+    radial-gradient(1px 1px at 19% 73%, rgba(154, 240, 198, 0.75) 99%, transparent),
+    radial-gradient(1px 1px at 31% 39%, rgba(222, 243, 255, 0.65) 99%, transparent),
+    radial-gradient(1px 1px at 44% 88%, rgba(154, 240, 198, 0.7) 99%, transparent),
+    radial-gradient(1px 1px at 56% 24%, rgba(222, 243, 255, 0.8) 99%, transparent),
+    radial-gradient(1px 1px at 68% 63%, rgba(154, 240, 198, 0.65) 99%, transparent),
+    radial-gradient(1px 1px at 79% 31%, rgba(222, 243, 255, 0.7) 99%, transparent),
+    radial-gradient(1px 1px at 92% 79%, rgba(154, 240, 198, 0.75) 99%, transparent);
+}
+
+.background-galaxy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(52vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.8;
+  pointer-events: none;
+  transform: translate3d(50vw, 50vh, 0) translate(-50%, -50%);
+  transition: transform 700ms cubic-bezier(0.18, 0.72, 0.25, 1);
+  will-change: transform;
+}
+
+.background-galaxy::before,
+.background-galaxy::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  content: '';
+}
+
+.background-galaxy::before {
+  background:
+    conic-gradient(
+      from 15deg,
+      transparent 0deg,
+      rgba(114, 216, 230, 0.18) 48deg,
+      transparent 103deg,
+      rgba(168, 162, 246, 0.2) 164deg,
+      transparent 218deg,
+      rgba(114, 224, 173, 0.18) 278deg,
+      transparent 340deg
+    ),
+    radial-gradient(ellipse, rgba(114, 224, 173, 0.18), rgba(91, 112, 190, 0.08) 38%, transparent 72%);
+  filter: blur(13px);
+  animation: galaxy-rotate 50s linear infinite;
+}
+
+.background-galaxy::after {
+  background-image:
+    radial-gradient(2px 2px at 18% 34%, rgba(238, 250, 255, 0.95) 99%, transparent),
+    radial-gradient(1px 1px at 31% 67%, rgba(154, 240, 198, 0.9) 99%, transparent),
+    radial-gradient(2px 2px at 42% 23%, rgba(238, 250, 255, 0.9) 99%, transparent),
+    radial-gradient(1px 1px at 58% 47%, rgba(154, 240, 198, 0.9) 99%, transparent),
+    radial-gradient(2px 2px at 72% 29%, rgba(238, 250, 255, 0.95) 99%, transparent),
+    radial-gradient(1px 1px at 81% 61%, rgba(154, 240, 198, 0.8) 99%, transparent),
+    radial-gradient(2px 2px at 64% 79%, rgba(238, 250, 255, 0.85) 99%, transparent),
+    radial-gradient(1px 1px at 27% 48%, rgba(154, 240, 198, 0.8) 99%, transparent);
+  filter: drop-shadow(0 0 5px rgba(154, 240, 198, 0.8));
+  animation: galaxy-twinkle 5s ease-in-out infinite alternate;
+}
+
 .section-shell {
   width: min(1120px, calc(100% - 64px));
   margin-inline: auto;
@@ -1421,9 +1489,28 @@ svg[class*='arrow']:hover {
   }
 }
 
+@keyframes galaxy-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes galaxy-twinkle {
+  from {
+    opacity: 0.62;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (max-width: 1000px) {
   .section-shell {
     width: min(100% - 48px, 820px);
+  }
+
+  .background-galaxy {
+    width: min(78vw, 520px);
   }
 
   .nav-container {
@@ -1596,6 +1683,11 @@ svg[class*='arrow']:hover {
 @media (max-width: 540px) {
   .section-shell {
     width: calc(100% - 36px);
+  }
+
+  .background-galaxy {
+    width: min(92vw, 430px);
+    opacity: 0.48;
   }
 
   .nav-container {
