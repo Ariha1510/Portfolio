@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { PROFILE } from '@/lib/portfolio-data'
 import { cn } from '@/lib/utils'
 
@@ -10,37 +10,46 @@ const LINKS = [
   { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
+  { href: '#learning', label: 'Learning' },
   { href: '#timeline', label: 'Activities' },
 ]
 
-export function Navbar() {
+function navigateOnClick(
+  event: MouseEvent<HTMLAnchorElement>,
+  section: string,
+  onNavigate: (section: string) => void,
+) {
+  if (
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return
+  }
+
+  event.preventDefault()
+  onNavigate(section)
+}
+
+export function Navbar({
+  active,
+  onNavigate,
+}: {
+  active: string
+  onNavigate: (section: string) => void
+}) {
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const sectionIds = [...LINKS.map((link) => link.href.slice(1)), 'contact']
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const current = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (current) setActive(current.target.id)
-      },
-      { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.2, 0.5, 1] },
-    )
-    sections.forEach((section) => observer.observe(section))
-
     const onScroll = () => {
       setScrolled(window.scrollY > 20)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
-      observer.disconnect()
       window.removeEventListener('scroll', onScroll)
     }
   }, [])
@@ -57,6 +66,7 @@ export function Navbar() {
           href="#home"
           className="brand"
           aria-label={`${PROFILE.name}, home`}
+          onClick={(event) => navigateOnClick(event, 'home', onNavigate)}
         >
           <span className="brand-name">
             <span className="brand-first">{PROFILE.logoName}</span>
@@ -76,11 +86,18 @@ export function Navbar() {
                   : undefined,
               )}
               aria-current={active === link.href.slice(1) ? 'location' : undefined}
+              onClick={(event) =>
+                navigateOnClick(event, link.href.slice(1), onNavigate)
+              }
             >
               {link.label}
             </a>
           ))}
-          <a className="nav-contact" href="#contact">
+          <a
+            className="nav-contact"
+            href="#contact"
+            onClick={(event) => navigateOnClick(event, 'contact', onNavigate)}
+          >
             Let&apos;s talk <ArrowUpRight aria-hidden="true" size={15} />
           </a>
         </nav>
@@ -112,7 +129,21 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              onClick={() => setOpen(false)}
+              onClick={(event) => {
+                if (
+                  event.button !== 0 ||
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey
+                ) {
+                  return
+                }
+
+                event.preventDefault()
+                setOpen(false)
+                onNavigate(link.href.slice(1))
+              }}
               className={cn(
                 'mobile-nav-link',
                 active === link.href.slice(1)

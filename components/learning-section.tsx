@@ -5,7 +5,7 @@ import { SectionHeader } from '@/components/section-header'
 
 export function LearningSection() {
   return (
-    <section id="exploring" className="section-shell section-block exploring-section">
+    <section id="learning" className="section-shell section-block exploring-section">
       <SectionHeader
         tag="Currently exploring"
         title="What I’m learning next."

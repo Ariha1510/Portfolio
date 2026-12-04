@@ -35,7 +35,7 @@ body {
     var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -126,7 +126,7 @@ button {
 .card-kicker {
   margin: 0;
   color: var(--emerald);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.15em;
   line-height: 1.4;
@@ -147,7 +147,7 @@ button {
   max-width: 600px;
   margin: 15px 0 0;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.7;
 }
 
@@ -223,7 +223,7 @@ main,
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 31px;
+  gap: 24px;
 }
 
 .nav-link {
@@ -390,7 +390,7 @@ svg[class*='arrow']:hover {
   max-width: 590px;
   margin: 16px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.85;
 }
 
@@ -411,7 +411,7 @@ svg[class*='arrow']:hover {
   padding: 0 17px;
   border: 1px solid transparent;
   border-radius: 9px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
   transition:
     transform 160ms ease,
@@ -465,7 +465,7 @@ svg[class*='arrow']:hover {
   align-items: center;
   gap: 8px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   transition: color 150ms ease;
 }
 
@@ -717,7 +717,7 @@ svg[class*='arrow']:hover {
 .education-degree {
   margin: 7px 0 0;
   color: var(--cyan);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
 }
 
@@ -727,7 +727,7 @@ svg[class*='arrow']:hover {
   gap: 10px 20px;
   margin-top: 19px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .education-facts strong {
@@ -740,7 +740,7 @@ svg[class*='arrow']:hover {
 .contact-intro > p {
   margin: 17px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
 }
 
@@ -760,7 +760,7 @@ svg[class*='arrow']:hover {
   align-items: center;
   gap: 7px;
   color: var(--emerald);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -816,7 +816,7 @@ svg[class*='arrow']:hover {
 .skill-heading h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 550;
   line-height: 1.4;
 }
@@ -838,7 +838,7 @@ svg[class*='arrow']:hover {
   border-radius: 6px;
   background: rgba(5, 14, 11, 0.33);
   color: #aebdb5;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.35;
 }
 
@@ -973,7 +973,7 @@ svg[class*='arrow']:hover {
 }
 
 .project-title-row .card-kicker {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.12em;
 }
 
@@ -1018,14 +1018,14 @@ svg[class*='arrow']:hover {
 .project-detail h4 {
   margin: 0 0 6px;
   color: #d9e4de;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 650;
 }
 
 .project-description p {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -1046,7 +1046,7 @@ svg[class*='arrow']:hover {
   position: relative;
   padding-left: 13px;
   color: #a9b8b0;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -1071,7 +1071,7 @@ svg[class*='arrow']:hover {
   border: 1px solid rgba(195, 224, 210, 0.09);
   border-radius: 6px;
   color: #a3b2aa;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -1083,7 +1083,7 @@ svg[class*='arrow']:hover {
 .technology-list li {
   padding: 4px 7px;
   color: #9fb0a7;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .project-repo-link {
@@ -1093,7 +1093,7 @@ svg[class*='arrow']:hover {
   margin-top: auto;
   padding-top: 20px;
   color: var(--project-accent);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
 }
 
@@ -1156,7 +1156,7 @@ svg[class*='arrow']:hover {
   border: 1px solid var(--border);
   border-radius: 8px;
   color: #c0cdc6;
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .learning-list svg {
@@ -1207,25 +1207,25 @@ svg[class*='arrow']:hover {
 }
 
 .activity-card .card-kicker {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
 }
 
 .activity-card h3 {
   margin-top: 17px;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .activity-card > p {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .activity-period {
   display: inline-block;
   margin-top: 11px;
   color: var(--cyan);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .contact-section {
@@ -1246,7 +1246,7 @@ svg[class*='arrow']:hover {
 .contact-eyebrow {
   gap: 9px;
   color: #b9c9c0;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .contact-intro h3 {
@@ -1315,13 +1315,13 @@ svg[class*='arrow']:hover {
 
 .contact-link strong {
   color: #dce8e1;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .contact-link small {
   color: var(--subtle);
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .contact-link > svg {
@@ -1336,7 +1336,7 @@ svg[class*='arrow']:hover {
   gap: 10px;
   padding: 7px 12px 0;
   color: var(--subtle);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .contact-location svg {
@@ -1616,7 +1616,7 @@ svg[class*='arrow']:hover {
 
   .hero-subtitle {
     max-width: 420px;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.8;
   }
 
@@ -1631,7 +1631,7 @@ svg[class*='arrow']:hover {
   .button {
     min-height: 43px;
     padding-inline: 13px;
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .button-quiet {
@@ -1687,7 +1687,7 @@ svg[class*='arrow']:hover {
   }
 
   .section-description {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .content-card {
@@ -1732,7 +1732,7 @@ svg[class*='arrow']:hover {
   }
 
   .contact-email {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .footer-inner {
