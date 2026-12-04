@@ -111,7 +111,7 @@ button {
 .background-stars {
   position: absolute;
   inset: 0;
-  opacity: 0.5;
+  opacity: 0.68;
   background-image:
     radial-gradient(1px 1px at 8% 17%, rgba(222, 243, 255, 0.8) 99%, transparent),
     radial-gradient(1px 1px at 19% 73%, rgba(154, 240, 198, 0.75) 99%, transparent),
@@ -130,7 +130,8 @@ button {
   width: min(52vw, 620px);
   aspect-ratio: 1;
   border-radius: 50%;
-  opacity: 0.8;
+  opacity: 0.98;
+  mix-blend-mode: screen;
   pointer-events: none;
   transform: translate3d(50vw, 50vh, 0) translate(-50%, -50%);
   transition: transform 700ms cubic-bezier(0.18, 0.72, 0.25, 1);
@@ -150,15 +151,15 @@ button {
     conic-gradient(
       from 15deg,
       transparent 0deg,
-      rgba(114, 216, 230, 0.18) 48deg,
+      rgba(114, 216, 230, 0.3) 48deg,
       transparent 103deg,
-      rgba(168, 162, 246, 0.2) 164deg,
+      rgba(168, 162, 246, 0.32) 164deg,
       transparent 218deg,
-      rgba(114, 224, 173, 0.18) 278deg,
+      rgba(114, 224, 173, 0.28) 278deg,
       transparent 340deg
     ),
-    radial-gradient(ellipse, rgba(114, 224, 173, 0.18), rgba(91, 112, 190, 0.08) 38%, transparent 72%);
-  filter: blur(13px);
+    radial-gradient(ellipse, rgba(114, 224, 173, 0.25), rgba(91, 112, 190, 0.12) 38%, transparent 72%);
+  filter: blur(10px);
   animation: galaxy-rotate 50s linear infinite;
 }
 
@@ -1687,7 +1688,7 @@ svg[class*='arrow']:hover {
 
   .background-galaxy {
     width: min(92vw, 430px);
-    opacity: 0.48;
+    opacity: 0.68;
   }
 
   .nav-container {
@@ -1853,5 +1854,14 @@ svg[class*='arrow']:hover {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .background-galaxy {
+    transition: none;
+  }
+
+  .background-galaxy::before,
+  .background-galaxy::after {
+    animation: none;
   }
 }

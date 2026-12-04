@@ -6,10 +6,6 @@ export function SiteBackground() {
   const galaxyRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return
-    }
-
     let pointerX = window.innerWidth / 2
     let pointerY = window.innerHeight / 2
     let animationFrame: number | null = null
